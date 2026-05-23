@@ -2,6 +2,8 @@
 
 This guide explains how to use the kanjoLab platform from end to end.
 
+> **Note:** The frontend is currently being rewritten using Atomic Design Pattern. Auth pages, dashboard, and profile pages are under construction. The backend (API) is fully working — you can test it using tools like curl, Postman, or the Storybook component library.
+
 ---
 
 ## Getting Started
@@ -22,7 +24,7 @@ This guide explains how to use the kanjoLab platform from end to end.
 
 After registration, a 6-digit verification code is sent to your email.
 
-- **If using OFFLINE mode** (`SEND_MSG_METOD=OFFLINE`): Check the server console for the code. It will be printed as a 6-digit number.
+- **If using OFFLINE mode** (`SEND_MSG_METHOD=OFFLINE`): Check the server console for the code. It will be printed as a 6-digit number.
 - **If using ONLINE mode**: Check your email inbox (and spam folder).
 
 Enter the 6-digit code on the verification page to activate your account.
@@ -63,7 +65,7 @@ Once your profile is complete, you can log in anytime using your email and passw
 
 ## Dashboard
 
-The dashboard provides a role-based interface. Currently, the dashboard shows placeholder data while order management features are under development.
+The dashboard is currently under development as part of the frontend rewrite. Placeholder content is shown while order management features are being built.
 
 ### Navigation
 
@@ -148,9 +150,27 @@ If you forgot your password:
 
 ## Development Tips
 
+### Storybook (UI Component Library)
+
+Browse and test all UI components:
+
+```bash
+yarn workspace client storybook
+# → http://localhost:6006
+```
+
+### Code Generation (Plop)
+
+Scaffold new components quickly following Atomic Design:
+
+```bash
+yarn plop:atom      # Create a new atom component
+yarn plop:molecule  # Create a new molecule component
+```
+
 ### OFFLINE Email Mode
 
-When running the server with `npm run dev:offline`, all verification and reset codes are printed to the terminal console where the server is running. Look for lines like:
+When running the server with `yarn dev:offline`, all verification and reset codes are printed to the terminal console where the server is running. Look for lines like:
 
 ```
 New user registered: dentist@example.com
@@ -170,7 +190,7 @@ You can view and edit database records directly using Prisma Studio:
 
 ```bash
 cd server
-npm run db:studio
+yarn db:studio
 ```
 
 This opens a web interface at `http://localhost:5555`.
@@ -182,7 +202,7 @@ This opens a web interface at `http://localhost:5555`.
 | Problem | Solution |
 |---------|----------|
 | Cannot register | Ensure password meets requirements (8+ chars, uppercase, number) |
-| Verification code not received | Use `SEND_MSG_METOD=OFFLINE` mode and check server console |
+| Verification code not received | Use `SEND_MSG_METHOD=OFFLINE` mode and check server console |
 | Code expired | Click "Resend Code" on the verification page |
 | Login fails | Make sure your email is verified first |
 | Profile completion fails | Verify your email before completing your profile |
